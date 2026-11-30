@@ -343,9 +343,9 @@ bool SecCompClient::LoadService()
 
 bool SecCompClient::StartLoadSecCompSa()
 {
-    int32_t ret = AccessToken::AccessTokenKit::SetSecCompEnhanceStatus(true);
+    int32_t ret = AccessToken::AccessTokenKit::PrepareSecCompEnhance();
     if (ret != SC_OK) {
-        SC_LOG_ERROR(LABEL, "SetSecCompEnhanceStatus true failed, ret: %{public}d", ret);
+        SC_LOG_ERROR(LABEL, "PrepareSecCompEnhance failed, ret: %{public}d", ret);
     }
 
     {

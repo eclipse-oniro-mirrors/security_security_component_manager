@@ -67,7 +67,12 @@ public:
         return static_cast<int32_t>(idInner->dlpFlag);
     }
 
-    static int32_t SetSecCompEnhanceStatus(bool isEnable)
+    static int32_t PrepareSecCompEnhance()
+    {
+        return 0;
+    }
+
+    static int32_t RestoreSecCompEnhance()
     {
         return 0;
     }
