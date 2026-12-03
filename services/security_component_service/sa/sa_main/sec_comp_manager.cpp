@@ -381,7 +381,7 @@ int32_t SecCompManager::AddSecurityComponentProcess(const SecCompCallerInfo& cal
             componentMap_[caller.pid] = newProcess;
         }
     }
-    SecCompEnhanceAdapter::AddSecurityComponentProcess(caller.pid);
+    SecCompEnhanceAdapter::AddSecurityComponentProcess(caller.pid, caller.tokenId);
     return SC_OK;
 }
 
@@ -408,8 +408,8 @@ int32_t SecCompManager::RegisterSecurityComponent(SecCompType type,
         return SC_SERVICE_ERROR_COMPONENT_INFO_INVALID;
     }
 
-    int32_t enhanceRes =
-        SecCompEnhanceAdapter::CheckComponentInfoEnhance(caller.pid, component, jsonComponent);
+    int32_t enhanceRes = SecCompEnhanceAdapter::CheckComponentInfoEnhance(
+        caller.pid, caller.tokenId, component, jsonComponent);
     if (enhanceRes != SC_OK) {
         SendCheckInfoEnhanceSysEvent(INVALID_SC_ID, type, "REGISTER", enhanceRes);
         SC_LOG_ERROR(LABEL, "enhance check failed");
@@ -478,8 +478,8 @@ int32_t SecCompManager::CheckClickSecurityComponentInfo(std::shared_ptr<SecCompE
         return res;
     }
 
-    int32_t enhanceRes =
-        SecCompEnhanceAdapter::CheckComponentInfoEnhance(caller.pid, reportComponentInfo, jsonComponent);
+    int32_t enhanceRes = SecCompEnhanceAdapter::CheckComponentInfoEnhance(
+        caller.pid, caller.tokenId, reportComponentInfo, jsonComponent);
     if (enhanceRes != SC_OK) {
         SendCheckInfoEnhanceSysEvent(scId, sc->GetType(), "CLICK", enhanceRes);
         SC_LOG_ERROR(LABEL, "enhance check failed");
