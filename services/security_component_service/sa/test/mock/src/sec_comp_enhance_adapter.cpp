@@ -241,14 +241,14 @@ void SecCompEnhanceAdapter::NotifyProcessDied(int32_t pid)
     SC_LOG_DEBUG(LABEL, "NotifyProcessDied success");
 }
 
-int32_t SecCompEnhanceAdapter::CheckComponentInfoEnhance(int32_t pid, uint32_t,
+int32_t SecCompEnhanceAdapter::CheckComponentInfoEnhance(int32_t pid, uint32_t tokenId,
     std::shared_ptr<SecCompBase>& compInfo, const nlohmann::json& jsonComponent)
 {
     SC_LOG_DEBUG(LABEL, "CheckComponentInfoEnhance success");
     return SC_OK;
 }
 
-void SecCompEnhanceAdapter::AddSecurityComponentProcess(int32_t pid, uint32_t)
+void SecCompEnhanceAdapter::AddSecurityComponentProcess(int32_t pid, uint32_t tokenId)
 {
     SC_LOG_DEBUG(LABEL, "AddSecurityComponentProcess success");
 }
