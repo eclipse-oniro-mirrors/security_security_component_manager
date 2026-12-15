@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023-2024 Huawei Device Co., Ltd.
+ * Copyright (c) 2023-2026 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -204,11 +204,11 @@ int32_t SecCompEnhanceAdapter::CheckAndUpdateExtraInfo(SecCompClickEvent& clickI
     return SC_ENHANCE_ERROR_NOT_EXIST_ENHANCE;
 }
 
-void SecCompEnhanceAdapter::AddSecurityComponentProcess(int32_t pid)
+void SecCompEnhanceAdapter::AddSecurityComponentProcess(int32_t pid, uint32_t tokenId)
 {
     SecCompSrvEnhanceInterface* handler = GetSrvHandler();
     if (handler != nullptr) {
-        handler->AddSecurityComponentProcess(pid);
+        handler->AddSecurityComponentProcess(pid, tokenId);
     }
 }
 
@@ -387,12 +387,12 @@ void SecCompEnhanceAdapter::NotifyProcessDied(int32_t pid)
     }
 }
 
-int32_t SecCompEnhanceAdapter::CheckComponentInfoEnhance(int32_t pid,
+int32_t SecCompEnhanceAdapter::CheckComponentInfoEnhance(int32_t pid, uint32_t tokenId,
     std::shared_ptr<SecCompBase>& compInfo, const nlohmann::json& jsonComponent)
 {
     SecCompSrvEnhanceInterface* handler = GetSrvHandler();
     if (handler != nullptr) {
-        return handler->CheckComponentInfoEnhance(pid, compInfo, jsonComponent);
+        return handler->CheckComponentInfoEnhance(pid, tokenId, compInfo, jsonComponent);
     }
     return SC_OK;
 }

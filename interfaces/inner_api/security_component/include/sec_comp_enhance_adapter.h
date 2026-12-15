@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023-2024 Huawei Device Co., Ltd.
+ * Copyright (c) 2023-2026 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -55,8 +55,8 @@ public:
     virtual int32_t CheckAndUpdateExtraInfo(SecCompClickEvent& clickInfo) = 0;
 
     // send component info to enhance service for checking its validity
-    virtual int32_t CheckComponentInfoEnhance(int32_t pid, std::shared_ptr<SecCompBase>& compInfo,
-        const nlohmann::json& jsonComponent) = 0;
+    virtual int32_t CheckComponentInfoEnhance(int32_t pid, uint32_t tokenId,
+        std::shared_ptr<SecCompBase>& compInfo, const nlohmann::json& jsonComponent) = 0;
 
     // start enhance service
     virtual void StartEnhanceService() = 0;
@@ -68,7 +68,7 @@ public:
     virtual void NotifyProcessDied(int32_t pid) = 0;
 
     // notify process registered
-    virtual void AddSecurityComponentProcess(int32_t pid) = 0;
+    virtual void AddSecurityComponentProcess(int32_t pid, uint32_t tokenId) = 0;
 
     // check whether caller bundle matches vendor-defined bypass rule
     virtual bool IsBypassPermitted(const std::string& bundleName) = 0;
@@ -108,8 +108,8 @@ public:
     static int32_t CheckAndUpdateExtraInfo(SecCompClickEvent& clickInfo);
     static int32_t EnableInputEnhance();
     static int32_t DisableInputEnhance();
-    static int32_t CheckComponentInfoEnhance(int32_t pid, std::shared_ptr<SecCompBase>& compInfo,
-        const nlohmann::json& jsonComponent);
+    static int32_t CheckComponentInfoEnhance(int32_t pid, uint32_t tokenId,
+        std::shared_ptr<SecCompBase>& compInfo, const nlohmann::json& jsonComponent);
     static void StartEnhanceService();
     static void ExitEnhanceService();
     static void NotifyProcessDied(int32_t pid);
@@ -121,7 +121,7 @@ public:
     static void RegisterScIdEnhance(int32_t scId);
     static void UnregisterScIdEnhance(int32_t scId);
 
-    static void AddSecurityComponentProcess(int32_t pid);
+    static void AddSecurityComponentProcess(int32_t pid, uint32_t tokenId);
     static bool IsBypassPermitted(const std::string& bundleName);
 
     static bool EnhanceSrvSerialize(MessageParcel& input, SecCompRawdata& output);

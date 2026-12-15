@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Copyright (c) 2024-2026 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -270,7 +270,7 @@ HWTEST_F(SecCompEnhanceAdapterTest, EnhanceAdapter001, TestSize.Level0)
     SecCompEnhanceAdapter::isEnhanceClientHandlerInit = false;
     SecCompEnhanceAdapter::UnregisterScIdEnhance(0);
     SecCompEnhanceAdapter::isEnhanceSrvHandlerInit = false;
-    SecCompEnhanceAdapter::AddSecurityComponentProcess(0);
+    SecCompEnhanceAdapter::AddSecurityComponentProcess(0, 0);
     SecCompEnhanceAdapter::isEnhanceSrvHandlerInit = false;
     ASSERT_FALSE(SecCompEnhanceAdapter::IsBypassPermitted("test.bundle"));
 }
@@ -297,5 +297,5 @@ HWTEST_F(SecCompEnhanceAdapterTest, EnhanceAdapter002, TestSize.Level0)
     SecCompEnhanceAdapter::EnhanceSrvDeserialize(inputData, output);
     std::shared_ptr<SecCompBase> compInfo;
     const nlohmann::json jsonComponent;
-    ASSERT_EQ(SC_OK, SecCompEnhanceAdapter::CheckComponentInfoEnhance(0, compInfo, jsonComponent));
+    ASSERT_EQ(SC_OK, SecCompEnhanceAdapter::CheckComponentInfoEnhance(0, 0, compInfo, jsonComponent));
 }

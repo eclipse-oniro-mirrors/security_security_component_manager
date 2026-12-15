@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023 Huawei Device Co., Ltd.
+ * Copyright (c) 2023-2026 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -241,14 +241,14 @@ void SecCompEnhanceAdapter::NotifyProcessDied(int32_t pid)
     SC_LOG_DEBUG(LABEL, "NotifyProcessDied success");
 }
 
-int32_t SecCompEnhanceAdapter::CheckComponentInfoEnhance(int32_t pid,
+int32_t SecCompEnhanceAdapter::CheckComponentInfoEnhance(int32_t pid, uint32_t,
     std::shared_ptr<SecCompBase>& compInfo, const nlohmann::json& jsonComponent)
 {
     SC_LOG_DEBUG(LABEL, "CheckComponentInfoEnhance success");
     return SC_OK;
 }
 
-void SecCompEnhanceAdapter::AddSecurityComponentProcess(int32_t pid)
+void SecCompEnhanceAdapter::AddSecurityComponentProcess(int32_t pid, uint32_t)
 {
     SC_LOG_DEBUG(LABEL, "AddSecurityComponentProcess success");
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023-2024 Huawei Device Co., Ltd.
+ * Copyright (c) 2023-2026 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -77,6 +77,15 @@ static void InitUiRegister()
     };
     SecCompUiRegister registerCallback(callerList, &g_probe);
 }
+
+static void UpdateClientEnhance()
+{
+#ifdef SECURITY_COMPONENT_ENHANCE_ENABLE
+    if (SecCompEnhanceAdapter::clientHandler != nullptr) {
+        SecCompEnhanceAdapter::clientHandler->Update();
+    }
+#endif
+}
 }  // namespace
 
 class SecCompRegisterCallbackTest : public testing::Test {
@@ -123,6 +132,7 @@ void SecCompRegisterCallbackTest::TearDown()
 {
     setuid(g_selfUid);
     EXPECT_EQ(0, SetSelfTokenID(g_selfTokenId));
+    UpdateClientEnhance();
     SC_LOG_INFO(LABEL, "TearDown.");
 }
 
@@ -281,6 +291,7 @@ HWTEST_F(SecCompRegisterCallbackTest, ReportSecurityComponentClickEvent002, Test
     std::string saveInfo = jsonRes.dump();
     int32_t scId;
     ASSERT_EQ(0, SetSelfTokenID(TestCommon::HAP_TOKEN_ID + g_token_sum));
+    UpdateClientEnhance();
     g_token_sum ++;
 
     EXPECT_EQ(SC_OK, RegisterSecurityComponent(SAVE_COMPONENT, saveInfo, scId));
@@ -322,6 +333,7 @@ HWTEST_F(SecCompRegisterCallbackTest, ReportSecurityComponentClickEvent003, Test
     std::string pasteInfo = jsonRes.dump();
     int32_t scId;
     ASSERT_EQ(0, SetSelfTokenID(TestCommon::HAP_TOKEN_ID + g_token_sum));
+    UpdateClientEnhance();
     g_token_sum ++;
 
     EXPECT_EQ(SC_OK, RegisterSecurityComponent(PASTE_COMPONENT, pasteInfo, scId));
@@ -341,6 +353,7 @@ HWTEST_F(SecCompRegisterCallbackTest, ReportSecurityComponentClickEvent004, Test
     std::string saveInfo = jsonRes.dump();
     int32_t scId;
     ASSERT_EQ(0, SetSelfTokenID(TestCommon::HAP_TOKEN_ID + g_token_sum));
+    UpdateClientEnhance();
     g_token_sum ++;
 
     EXPECT_EQ(SC_OK, RegisterSecurityComponent(SAVE_COMPONENT, saveInfo, scId));
@@ -399,6 +412,7 @@ HWTEST_F(SecCompRegisterCallbackTest, VerifySavePermission001, TestSize.Level0)
     std::string pasteInfo = jsonRes.dump();
     int32_t scId;
     ASSERT_EQ(0, SetSelfTokenID(TestCommon::HAP_TOKEN_ID + g_token_sum));
+    UpdateClientEnhance();
     g_token_sum ++;
     ASSERT_FALSE(SecCompKit::VerifySavePermission(TestCommon::HAP_TOKEN_ID));
 
